@@ -46,7 +46,7 @@ switch ($opcao) {
             break;
         }
         $pedido->setNome(readline("Descrição do pedido: "));
-        $pedido->setCliente(readline("Nome do cliente: "));
+        $pedido->setCliente(strtolower(readline("Nome do cliente: ")));
         $pedido->setPreco(readline("Qual o preço do pedido? "));
         $pedidoDAO->RegistrarPedido($pedido);
 
@@ -60,7 +60,20 @@ switch ($opcao) {
                     echo $p . "\n";
                 }
             } else {
-                echo "Não há pedidos registrados!\n";
+                echo "\n\nNão há pedidos registrados!\n";
+            }
+            break;
+
+        case '3':
+            $nomeCliente = strtolower(readline("Qual é o nome do cliente que você deseja listar? "));
+             $pedidos = $pedidoDAO->ListarPorCliente($nomeCliente);
+            if(count($pedidos) > 0){
+                //Pedir para o professor como tratar esse erro aqui
+                foreach($pedidos as $p){
+                    echo $p . "\n";
+                }
+            } else {
+                echo "\n\nNão há pedidos desse cliente registrados!\n";
             }
             break;
     

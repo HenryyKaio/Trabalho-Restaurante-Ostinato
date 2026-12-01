@@ -67,6 +67,18 @@ class PedidosDAO
         return $pedidos;
     }
 
+    public function ListarPorCliente($nomeCliente){
+        $sql = "SELECT * FROM pedidos WHERE cliente = '$nomeCliente'";
+        $conexao = Conexao::getConexao();
+        $stm = $conexao->prepare($sql);
+        $stm->execute();
+
+        $dados = $stm->fetchAll();
+        $pedidos = $this->Mapear($dados);
+
+        return $pedidos;
+    }
+
     private function Mapear(array $dados): array{
         $pedidos = array();
 
