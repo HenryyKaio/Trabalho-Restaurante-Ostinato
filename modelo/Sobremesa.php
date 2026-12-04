@@ -6,7 +6,7 @@ class Sobremesa extends Prato
 {
 
     #[Override]
-    public function GetTipo()
+    public function getTipo()
     {
         return "Sobremesa";
     }
