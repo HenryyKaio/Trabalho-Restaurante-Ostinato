@@ -5,7 +5,7 @@ require_once("Prato.php");
 class Entrada extends Prato{
 
     #[Override]
-    public function GetTipo()
+    public function getTipo()
     {
         return "Entrada";
     }
@@ -15,7 +15,7 @@ class Entrada extends Prato{
     }
 
     public function GetPorc(){
-        return $this->TamPorc;
+        return $this->tamPorc;
     }
 
 }
