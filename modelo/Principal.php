@@ -7,7 +7,7 @@ class Principal extends Prato{
 private ?string $acompanhamento;
 
     #[Override]
-    public function GetTipo()
+    public function getTipo()
     {
         return "Principal";
     }
@@ -17,7 +17,7 @@ private ?string $acompanhamento;
     }
 
     public function GetPorc(){
-        return $this->TamPorc;
+        return $this->tamPorc;
     }
 
     /**
