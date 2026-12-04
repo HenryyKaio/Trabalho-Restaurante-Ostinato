@@ -10,9 +10,9 @@ class PedidosDAO
 {
 
 
-    public function RegistrarPedido(Prato $pedido)
+    public function registrarPedido(Prato $pedido)
     {
-        $sql = "INSERT INTO pedidos (nome, cliente, tamPorcao, tipo, acomp, `preco(R$)`) values (?, ?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO pedidos (nome, cliente, tamPorcao, tipo, acomp, `preco (R$)`) values (?, ?, ?, ?, ?, ?)";
         $conexao = Conexao::getConexao();
         $stm = $conexao->prepare($sql);
 
@@ -54,7 +54,8 @@ class PedidosDAO
         }
     }
 
-    public function ListarPedidos(){
+    public function listarPedidos()
+    {
         $sql = "SELECT * FROM pedidos";
         $conexao = Conexao::getConexao();
 
@@ -67,8 +68,9 @@ class PedidosDAO
         return $pedidos;
     }
 
-    public function ListarPorCliente($nomeCliente){
-        $sql = "SELECT * FROM pedidos WHERE cliente = '$nomeCliente'";
+    public function listarPorCliente($nomeCliente)
+    {
+        $sql = "SELECT * FROM pedidos WHERE cliente like '$nomeCliente%'";
         $conexao = Conexao::getConexao();
         $stm = $conexao->prepare($sql);
         $stm->execute();
@@ -79,32 +81,58 @@ class PedidosDAO
         return $pedidos;
     }
 
-    private function Mapear(array $dados): array{
+    public function buscarPedido($id)
+    {
+        $sql = "SELECT * from pedidos where id = '$id'";
+        $conexao = Conexao::getConexao();
+        $stm = $conexao->prepare($sql);
+        $stm->execute();
+
+        $dados = $stm->fetchAll();
+
+        if (count($dados) == 1) {
+            $pedidos = $this->Mapear($dados);
+        } else {
+            return null;
+        }
+
+        return $pedidos[0];
+    }
+
+    public function removerPedido($id)
+    {
+        $sql = "DELETE FROM pedidos WHERE id = '$id' ";
+        $conexao = Conexao::getConexao();
+        $stm = $conexao->prepare($sql);
+        $stm->execute();
+    }
+
+    private function mapear(array $dados): array
+    {
         $pedidos = array();
 
-        foreach($dados as $d){
+        foreach ($dados as $d) {
             $tipo = strtolower($d['tipo']);
             $pedido = null;
 
-            if($tipo == "entrada"){
+            if ($tipo == "entrada") {
                 $pedido = new Entrada;
-                 $pedido->setTamPorc($d['tamPorcao']);
-            } else if($tipo == "principal"){
+                $pedido->setTamPorc($d['tamPorcao']);
+            } else if ($tipo == "principal") {
                 $pedido = new Principal;
                 $pedido->setAcompanhamento($d['acomp']);
-                 $pedido->setTamPorc($d['tamPorcao']);
-            } else if($tipo == "sobremesa"){
+                $pedido->setTamPorc($d['tamPorcao']);
+            } else if ($tipo == "sobremesa") {
                 $pedido = new Sobremesa;
-            } else{
+            } else {
                 continue;
             }
 
             $pedido->setId($d['id']);
             $pedido->setCliente($d['cliente']);
             $pedido->setNome($d['nome']);
-            $pedido->setPreco($d['preco(R$)']);
+            $pedido->setPreco($d['preco (R$)']);
             array_push($pedidos, $pedido);
-
         }
 
         return $pedidos;
