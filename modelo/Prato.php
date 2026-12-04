@@ -6,19 +6,18 @@ abstract class Prato
 
     protected int $id;
     protected string $nome;
-    protected ?string $TamPorc;
-    protected string $tipo;
+    protected ?string $tamPorc;
     protected float $preco;
     protected string $cliente;
 
-    abstract public function GetTipo();
+    abstract public function getTipo();
     abstract public function GetAcomp();
     abstract public function GetPorc();
 
     public function __toString()
     {
         $dados = $this->id . " | " . $this->nome . " | " . $this->cliente . " | ";
-        $dados .= $this->getTipo() . " | "  . " | " . "R$" . $this->preco . " | ". $this->GetPorc() . " | ";
+        $dados .= $this->getTipo() . " | " . "R$" . $this->preco . " | ". $this->GetPorc() . " | ";
         $dados .= $this->GetAcomp() . "\n";
         return $dados;
     }
@@ -50,22 +49,16 @@ abstract class Prato
 
     public function getTamPorc(): string
     {
-        return $this->TamPorc;
+        return $this->tamPorc;
     }
 
     public function setTamPorc(string $TamPorc): self
     {
-        $this->TamPorc = $TamPorc;
+        $this->tamPorc = $TamPorc;
 
         return $this;
     }
 
-    public function setTipo(string $tipo): self
-    {
-        $this->tipo = $tipo;
-
-        return $this;
-    }
 
     public function getPreco(): float
     {
